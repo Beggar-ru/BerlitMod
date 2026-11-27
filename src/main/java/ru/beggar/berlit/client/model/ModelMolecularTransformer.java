@@ -34,7 +34,9 @@ public class ModelMolecularTransformer extends ModelBase {
         coreTopPlate.setRotationPoint(0.0F, 16.0F, 0.0F);
 
         coreWorkZone = new ModelRenderer(this, 0, 44);
-        coreWorkZone.addBox(-3.0F, -4.0F, -3.0F, 6, 9, 6);
+        // The work zone touches the top plate at y = -4. Nudge its top face by a fraction of a
+        // texel so the two coplanar faces cannot z-fight and hide each other's texture.
+        coreWorkZone.addBox(-3.0F, -3.995F, -3.0F, 6, 9, 6);
         coreWorkZone.setRotationPoint(0.0F, 16.0F, 0.0F);
 
         coreTopElectr = new ModelRenderer(this, 25, 44);
@@ -74,24 +76,33 @@ public class ModelMolecularTransformer extends ModelBase {
     public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
         super.render(entity, f, f1, f2, f3, f4, f5);
 
+        // Opaque shell first. It keeps the caller's standard item lighting, so the dark side
+        // textures get directional shading instead of merging into one flat silhouette.
         coreBottom.render(f5);
         botClamp1.render(f5);
         botClamp2.render(f5);
         botClamp3.render(f5);
-
-        GL11.glPushMatrix();
-        GL11.glDepthMask(false);
-        GL11.glEnable(GL11.GL_BLEND);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        coreWorkZone.render(f5);
-        GL11.glDisable(GL11.GL_BLEND);
-        GL11.glDepthMask(true);
-        GL11.glPopMatrix();
-
         coreTopPlate.render(f5);
         coreTopElectr.render(f5);
         topClamp1.render(f5);
         topClamp2.render(f5);
         topClamp3.render(f5);
+
+        renderWorkZone(f5);
+    }
+
+    /**
+     * The work zone glows, so it stays fullbright, but it is drawn after the shell with depth
+     * writes enabled. That way its own front and back faces (and the plate directly above it) are
+     * sorted by depth instead of the last drawn face winning and wiping out the texture behind it.
+     */
+    private void renderWorkZone(float scale) {
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glDepthMask(true);
+        coreWorkZone.render(scale);
+        GL11.glPopAttrib();
     }
 }

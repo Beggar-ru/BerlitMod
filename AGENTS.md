@@ -115,7 +115,10 @@ tools/                   — генераторы текстур/GUI и прев
 - **Молекулярный трансформер** теперь использует сложную TESR-модель из Bagazh
   (`client/model/ModelMolecularTransformer`, `TileEntityMolecularTransformerRenderer`),
   текстура модели — `textures/blocks/molecular_transformer_model.png`; блок в инвентаре
-  рендерится тем же обработчиком (`BlockMolecularTransformerRenderer`).
+  рендерится тем же обработчиком (`BlockMolecularTransformerRenderer`). Корпус получает
+  стандартное item-освещение, а светящееся рабочее окно рисуется последним, без света и с
+  записью глубины: иначе тёмные соседние грани сливались, а совпадающая с плитой грань
+  мерцала и «съедала» текстуру.
 - **Генератор булыжника** — один доступный тир, 27 слотов как у деревянного сундука
   (`ContainerChest`/`GuiChest`), каждый слот заполняется 64 булыжниками, пока генератор
   получает постоянные 10000 EU/t (`ENERGY_PER_TICK`, буфер на 2 такта, tier 5).
@@ -140,7 +143,10 @@ tools/                   — генераторы текстур/GUI и прев
   (`crafting_unit_ring*`, `crafting_fit_solid`). Блоки наследуют `BlockCraftingUnit`,
   поэтому форма соединяется так же, как у стандартного CPU AE2. CPU собирается и без
   ядра AE2 — достаточно Berlit-хранилища; `berlit.test_generator` оставлен скрытым
-  legacy-блоком, чтобы не сдвигать числовые block ID существующих миров.
+  legacy-блоком, чтобы не сдвигать числовые block ID существующих миров. Предметная форма
+  (GUI, рука, выпавший предмет) рисуется `CpuItemRenderer` как обычный куб: у AE2
+  `WorldRender.renderInventoryBlock` пустой, поэтому без этого обработчика блок исчезал
+  в первом лице.
 - **Большие ME Интерфейсы** (`berlit.big_interface_18/27/36` + `big_interface_part`):
   18/27/36 слотов шаблонов. Блоки и cable-part'ы используют штатный
   `TileInterface`/`PartInterface`; `InterfacePatternExpander` рефлексией заменяет

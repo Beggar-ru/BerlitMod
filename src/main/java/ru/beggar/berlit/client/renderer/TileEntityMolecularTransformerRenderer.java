@@ -37,11 +37,13 @@ public class TileEntityMolecularTransformerRenderer extends TileEntitySpecialRen
         }
 
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glEnable(GL11.GL_BLEND);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        // Keep the standard item lighting that the world and GUI render paths enable. Turning it
+        // off made every face equally bright, which flattened the dark model and let adjacent
+        // textures blend into each other.
         GL11.glEnable(GL11.GL_DEPTH_TEST);
         GL11.glDepthMask(true);
+        GL11.glDisable(GL11.GL_BLEND);
 
         FMLClientHandler.instance()
             .getClient()
@@ -49,10 +51,7 @@ public class TileEntityMolecularTransformerRenderer extends TileEntitySpecialRen
             .bindTexture(MODEL_TEXTURE);
         model.render(null, 0.0F, 0.0F, -0.1F, 0.0F, 0.0F, 0.0625F);
 
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
-        GL11.glDepthMask(true);
-        GL11.glDisable(GL11.GL_BLEND);
-        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glPopAttrib();
         GL11.glPopMatrix();
         GL11.glPopMatrix();
     }
