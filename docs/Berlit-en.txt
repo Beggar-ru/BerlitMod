@@ -24,6 +24,8 @@ Avaritia recipe encoding for Extreme Crafting and for singularities.
 
 Spawners in three tiers — use "entities" and send mob drops to the nearest chest or ME network. They also have upgrades to increase drops (DE cores increase drops).
 
+Entity cards come in four tiers: teal (peaceful), amber (hostile), red (Nether, with an animated aura) and violet (bosses, animated).
+
 AE2 CPU — have increased crafting storage from 256 KB to 512 MB; processing units with 9, 81, and 729 operations have also been added.
 
 Large ME Interfaces — have pattern slots for 18, 27, and 36 crafts respectively.

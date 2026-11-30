@@ -156,6 +156,11 @@ tools/                   — генераторы текстур/GUI и прев
 - **Спавнеры**: стороны рисуются одной side-текстурой, верх и низ — top-текстурой.
   `Config.transparentSpawners` (по умолчанию `true`) включает glass-like alpha-проход,
   чтобы дырки решётки были прозрачными.
+- **Карты сущностей** (`entity_card`) — 4 тира: `entity_card_t1` бирюзовая (мирные),
+  `entity_card_t2` жёлтая (враждебные Верхнего мира), `entity_card_t3` красная (Ад,
+  анимированная аура) и `entity_card_t4` фиолетовая (боссы, тоже анимированная). Иконка
+  выбирается по `EntityDefinition.getTier()`, а не по damage, поэтому старые карты с NBT
+  сразу получают правильный тир.
 - **Молекулярный трансформер**: NEI-страница `MolecularTransformerNEI` показывает все
   рецепты, включая импортированные из Advanced Solar Panels через
   `AdvancedSolarRecipes` (`MTRecipeManager.transformerRecipes`).

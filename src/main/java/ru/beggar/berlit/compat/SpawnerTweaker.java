@@ -9,6 +9,7 @@ import minetweaker.api.minecraft.MineTweakerMC;
 import ru.beggar.berlit.spawner.EntityDefinition;
 import ru.beggar.berlit.spawner.EntityDrop;
 import ru.beggar.berlit.spawner.EntityRegistry;
+import ru.beggar.berlit.spawner.EntityTier;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
@@ -68,7 +69,18 @@ public final class SpawnerTweaker {
 
     @ZenMethod
     public static void addEntity(String id, String displayName, int baseInterval) {
-        MineTweakerAPI.apply(new AddEntityAction(new EntityDefinition(id, displayName, baseInterval)));
+        addEntity(id, displayName, baseInterval, EntityTier.HOSTILE.getNumber());
+    }
+
+    @ZenMethod
+    public static void addEntity(String id, String displayName, int baseInterval, int tier) {
+        EntityTier entityTier = EntityTier.byNumber(tier);
+        if (entityTier == null) {
+            MineTweakerAPI
+                .logError("Spawner.addEntity: tier must be 1 (peaceful), 2 (hostile), 3 (nether) or 4 (boss)");
+            return;
+        }
+        MineTweakerAPI.apply(new AddEntityAction(new EntityDefinition(id, displayName, baseInterval, entityTier)));
     }
 
     @ZenMethod

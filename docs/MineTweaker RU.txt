@@ -148,8 +148,9 @@ Spawner.addDrop("iron_golem", <minecraft:gold_ingot>, 0.5, 1, 2);
 // Удалить дроп у сущности:
 Spawner.removeDrop("iron_golem", <minecraft:iron_ingot>);
 
-// Своя сущность: addEntity(id, displayName, baseInterval)
-Spawner.addEntity("custom_zombie", "Custom Zombie", 200);
+// Своя сущность: addEntity(id, displayName, baseInterval[, tier])
+Spawner.addEntity("custom_zombie", "Custom Zombie", 200); // по умолчанию tier 2
+Spawner.addEntity("custom_boss", "Custom Boss", 200, 4);
 Spawner.addDrop("custom_zombie", <minecraft:diamond>, 0.1, 1, 1);
 Spawner.removeEntity("custom_zombie");
 ```
@@ -157,6 +158,8 @@ Spawner.removeEntity("custom_zombie");
 - `chance` — от `0.0` до `1.0`; `0.5` = 50%.
 - `min`/`max` — количество предметов; `max` автоматически не меньше `min`.
 - `baseInterval` — базовый интервал в тиках, минимум `20` (1 секунда); `200` = 10 секунд.
+- `tier` — необязательный тир карты: `1` мирный, `2` враждебный, `3` адский, `4` босс.
+  Без него используется `2`; неверное число пишется в лог CraftTweaker.
 - `removeDrop` удаляет первый дроп, совпадающий по предмету и meta.
 - `addEntity` создаёт определение сущности для спавнера; после него можно добавлять дропы.
 - `removeEntity` удаляет пользовательскую сущность.
@@ -170,11 +173,20 @@ Spawner.removeEntity("custom_zombie");
 `snow_golem`, `wither`, `ender_dragon`, `sheep`, `cow`, `mooshroom`, `pig`, `chicken`, `squid`,
 `horse`, `villager`.
 
+Тиры встроенных сущностей:
+
+- тир 1 (мирный): `sheep`, `cow`, `mooshroom`, `pig`, `chicken`, `squid`, `horse`, `villager`,
+  `iron_golem`, `snow_golem`;
+- тир 2 (враждебный): `skeleton`, `zombie`, `creeper`, `spider`, `cave_spider`, `silverfish`,
+  `slime`, `witch`, `enderman`;
+- тир 3 (адский): `wither_skeleton`, `magma_cube`, `blaze`, `ghast`, `zombie_pigman`;
+- тир 4 (босс): `wither`, `ender_dragon`, а также `gaia`, `flugel`, `chaos_dragon`.
+
 Опциональные (если установлены соответствующие моды):
 
-- Botania: `gaia`;
-- Alfheim: `flugel`;
-- Draconic Evolution: `chaos_dragon`.
+- Botania: `gaia` (тир 4);
+- Alfheim: `flugel` (тир 4);
+- Draconic Evolution: `chaos_dragon` (тир 4).
 
 ---
 

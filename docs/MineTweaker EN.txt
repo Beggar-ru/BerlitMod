@@ -147,8 +147,9 @@ Spawner.addDrop("iron_golem", <minecraft:gold_ingot>, 0.5, 1, 2);
 // Remove drop from an entity:
 Spawner.removeDrop("iron_golem", <minecraft:iron_ingot>);
 
-// Custom entity: addEntity(id, displayName, baseInterval)
-Spawner.addEntity("custom_zombie", "Custom Zombie", 200);
+// Custom entity: addEntity(id, displayName, baseInterval[, tier])
+Spawner.addEntity("custom_zombie", "Custom Zombie", 200); // tier 2 by default
+Spawner.addEntity("custom_boss", "Custom Boss", 200, 4);
 Spawner.addDrop("custom_zombie", <minecraft:diamond>, 0.1, 1, 1);
 Spawner.removeEntity("custom_zombie");
 ```
@@ -156,6 +157,8 @@ Spawner.removeEntity("custom_zombie");
 - `chance` — from `0.0` to `1.0`; `0.5` = 50%.
 - `min`/`max` — number of items; `max` is automatically no less than `min`.
 - `baseInterval` — base interval in ticks, minimum `20` (1 second); `200` = 10 seconds.
+- `tier` — optional card tier: `1` peaceful, `2` hostile, `3` nether, `4` boss.
+  Defaults to `2`; an invalid number is written to the CraftTweaker log.
 - `removeDrop` removes the first drop that matches the item and meta.
 - `addEntity` creates an entity definition for the spawner; drops can be added after it.
 - `removeEntity` removes a custom entity.
@@ -169,11 +172,20 @@ Spawner.removeEntity("custom_zombie");
 `snow_golem`, `wither`, `ender_dragon`, `sheep`, `cow`, `mooshroom`, `pig`, `chicken`, `squid`,
 `horse`, `villager`.
 
+Built-in entity tiers:
+
+- tier 1 (peaceful): `sheep`, `cow`, `mooshroom`, `pig`, `chicken`, `squid`, `horse`, `villager`,
+  `iron_golem`, `snow_golem`;
+- tier 2 (hostile): `skeleton`, `zombie`, `creeper`, `spider`, `cave_spider`, `silverfish`,
+  `slime`, `witch`, `enderman`;
+- tier 3 (nether): `wither_skeleton`, `magma_cube`, `blaze`, `ghast`, `zombie_pigman`;
+- tier 4 (boss): `wither`, `ender_dragon`, plus `gaia`, `flugel`, `chaos_dragon`.
+
 Optional (if the corresponding mods are installed):
 
-- Botania: `gaia`;
-- Alfheim: `flugel`;
-- Draconic Evolution: `chaos_dragon`.
+- Botania: `gaia` (tier 4);
+- Alfheim: `flugel` (tier 4);
+- Draconic Evolution: `chaos_dragon` (tier 4).
 
 ---
 

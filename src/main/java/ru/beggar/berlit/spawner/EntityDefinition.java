@@ -11,12 +11,22 @@ public class EntityDefinition {
     private final String id;
     private final String displayName;
     private final int baseInterval;
+    private final EntityTier tier;
     private final List<EntityDrop> drops = new ArrayList<EntityDrop>();
 
+    /**
+     * Backwards-compatible constructor for custom entities. Built-in definitions pass their tier
+     * explicitly; a custom entity without one is treated as hostile so it gets the amber card.
+     */
     public EntityDefinition(String id, String displayName, int baseInterval) {
+        this(id, displayName, baseInterval, EntityTier.HOSTILE);
+    }
+
+    public EntityDefinition(String id, String displayName, int baseInterval, EntityTier tier) {
         this.id = id;
         this.displayName = displayName;
         this.baseInterval = Math.max(20, baseInterval);
+        this.tier = tier == null ? EntityTier.HOSTILE : tier;
     }
 
     public String getId() {
@@ -29,6 +39,10 @@ public class EntityDefinition {
 
     public int getBaseInterval() {
         return baseInterval;
+    }
+
+    public EntityTier getTier() {
+        return tier;
     }
 
     public void addDrop(EntityDrop drop) {

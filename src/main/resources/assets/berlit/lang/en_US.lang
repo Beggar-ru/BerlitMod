@@ -12,7 +12,13 @@ container.berlit.spawner=Entity Spawner
 item.berlit.entity_card.name=%s
 item.berlit.entity_card.empty=Entity Card
 item.berlit.entity_card.unknown=Unknown entity
+item.berlit.entity_card.tier=Tier: %s
 item.berlit.entity_card.drops=Drops:
+
+berlit.entity_tier.t1=Peaceful
+berlit.entity_tier.t2=Hostile
+berlit.entity_tier.t3=Nether
+berlit.entity_tier.t4=Boss
 
 berlit.gui.energy=Input: %s EU/t
 berlit.gui.progress=Progress: %s%%

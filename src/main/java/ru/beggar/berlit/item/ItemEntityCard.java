@@ -2,12 +2,14 @@ package ru.beggar.berlit.item;
 
 import java.util.List;
 
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
 import cpw.mods.fml.relauncher.Side;
@@ -16,14 +18,17 @@ import ru.beggar.berlit.Berlit;
 import ru.beggar.berlit.spawner.EntityDefinition;
 import ru.beggar.berlit.spawner.EntityDrop;
 import ru.beggar.berlit.spawner.EntityRegistry;
+import ru.beggar.berlit.spawner.EntityTier;
 
 public class ItemEntityCard extends Item {
 
     private static final String NBT_ENTITY = "EntityId";
 
+    @SideOnly(Side.CLIENT)
+    private IIcon[] icons;
+
     public ItemEntityCard() {
         setUnlocalizedName("berlit.entity_card");
-        setTextureName("berlit:entity_card");
         setMaxStackSize(10);
         setCreativeTab(Berlit.TAB);
     }
@@ -34,6 +39,12 @@ public class ItemEntityCard extends Item {
         tag.setString(NBT_ENTITY, entityId);
         stack.setTagCompound(tag);
         return stack;
+    }
+
+    /** Tier of the captured entity; empty/unknown cards fall back to the peaceful card. */
+    public static EntityTier getTier(ItemStack stack) {
+        EntityDefinition definition = EntityRegistry.get(getEntityId(stack));
+        return definition == null ? EntityTier.PEACEFUL : definition.getTier();
     }
 
     public static String getEntityId(ItemStack stack) {
@@ -55,6 +66,37 @@ public class ItemEntityCard extends Item {
 
     @Override
     @SideOnly(Side.CLIENT)
+    public void registerIcons(IIconRegister register) {
+        EntityTier[] tiers = EntityTier.values();
+        icons = new IIcon[tiers.length];
+        for (int i = 0; i < tiers.length; i++) {
+            icons[i] = register.registerIcon(tiers[i].getIconName());
+        }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int damage) {
+        if (icons == null) return null;
+        EntityTier tier = EntityTier.byIndex(damage);
+        return icons[tier.getIndex()];
+    }
+
+    /** The card stores its entity in NBT, so the icon follows the entity's tier, not item damage. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconIndex(ItemStack stack) {
+        return icons == null ? null : icons[getTier(stack).getIndex()];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(ItemStack stack, int pass) {
+        return icons == null ? null : icons[getTier(stack).getIndex()];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
         EntityDefinition definition = EntityRegistry.get(getEntityId(stack));
         if (definition == null) {
@@ -62,6 +104,12 @@ public class ItemEntityCard extends Item {
             return;
         }
 
+        String tierName = StatCollector.translateToLocal(
+            definition.getTier()
+                .getTranslationKey());
+        list.add(
+            EnumChatFormatting.GRAY
+                + StatCollector.translateToLocalFormatted("item.berlit.entity_card.tier", tierName));
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("item.berlit.entity_card.drops"));
         for (EntityDrop drop : definition.getDrops()) {
             String name = drop.getStack()
