@@ -47,6 +47,10 @@ dependencies {
     devOnlyNonPublishable files("libs/m2/io/github/legacymoddingmc/unimixins/0.3.1/unimixins-0.3.1-dev.jar")
 
     compileOnly files("libs/appliedenergistics2-rv3-beta-6.jar")
+    // AE2's powered controller tile implements optional Mekanism/RotaryCraft/CoFH energy
+    // interfaces. Those mods are not Berlit dependencies; these empty compile-only stubs let javac
+    // resolve the superclass. They are not packaged and the mods are not needed at runtime.
+    compileOnly files("libs/optional-api-stubs.jar")
     compileOnly files("libs/avaritia-1.13.jar")
     compileOnly files("libs/extracells-1.7.10-2.3.14b200.jar")
     devOnlyNonPublishable(rfg.deobf(files("libs/appliedenergistics2-rv3-beta-6.jar")))

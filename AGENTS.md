@@ -148,6 +148,14 @@ tools/                   — генераторы текстур/GUI и прев
   (GUI, рука, выпавший предмет) рисуется `CpuItemRenderer` как обычный куб: у AE2
   `WorldRender.renderInventoryBlock` пустой, поэтому без этого обработчика блок исчезал
   в первом лице.
+- **МЕ-контроллер Berlit** (`berlit:me_controller`, `BlockBerlitController` /
+  `TileEntityBerlitController`): полный аналог AE2-контроллера, но мультиблок — рамка
+  **10×10×10** вместо 7×7×7. `MixinControllerValidator` меняет предел валидатора;
+  `MixinGrid`/`MixinGridNode`/`MixinGridConnection` помечают сеть контроллера и поднимают
+  бюджет до `1_000_000` каналов на узел/соединение (AE2-овские 32 сняты). Предметная форма
+  рендерится штатным `appeng.client.render.ItemRenderer`; базовые иконки берутся из
+  `appliedenergistics2:BlockController`. Для javac добавлен compile-only
+  `libs/optional-api-stubs.jar` (Mekanism/RotaryCraft/CoFH), в рантайм он не входит.
 - **Большие ME Интерфейсы** (`berlit.big_interface_18/27/36` + `big_interface_part`):
   18/27/36 слотов шаблонов. Блоки и cable-part'ы используют штатный
   `TileInterface`/`PartInterface`; `InterfacePatternExpander` рефлексией заменяет

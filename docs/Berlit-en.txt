@@ -30,6 +30,8 @@ Infinity Armor — an upgraded Avaritia analogue: 20 armour per piece, unbreakab
 
 AE2 CPU — have increased crafting storage from 256 KB to 512 MB; processing units with 9, 81, and 729 operations have also been added.
 
+Berlit ME Controller — a 10×10×10 frame with effectively unlimited channels on every side.
+
 Large ME Interfaces — have pattern slots for 18, 27, and 36 crafts respectively.
 
 Mod dependencies: IC2 (2.2.828 experimental).

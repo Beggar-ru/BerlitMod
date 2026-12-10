@@ -111,6 +111,7 @@ public class Berlit {
     public static ru.beggar.berlit.ae2.iface.BlockBigInterface[] bigInterfaces;
     public static ru.beggar.berlit.ae2.iface.ItemBigInterfacePart bigInterfacePart;
     public static ru.beggar.berlit.ae2.BlockFastAssembler fastAssembler;
+    public static ru.beggar.berlit.ae2.BlockBerlitController berlitController;
     public static ru.beggar.berlit.ae2.BlockPatternEncoder patternEncoder;
     public static net.minecraft.item.Item digitalPattern;
     public static final java.util.Map<MachineType, net.minecraft.block.Block> digitalMachineBlocks = new java.util.EnumMap<MachineType, net.minecraft.block.Block>(
@@ -247,6 +248,11 @@ public class Berlit {
         boolean avaritia = cpw.mods.fml.common.Loader.isModLoaded("Avaritia");
 
         if (ae2) {
+            berlitController = new ru.beggar.berlit.ae2.BlockBerlitController();
+            GameRegistry.registerBlock(berlitController, "me_controller");
+            GameRegistry
+                .registerTileEntity(ru.beggar.berlit.ae2.TileEntityBerlitController.class, "berlit:me_controller");
+
             patternEncoder = new ru.beggar.berlit.ae2.BlockPatternEncoder();
             GameRegistry.registerBlock(patternEncoder, "berlit.pattern_encoder");
             GameRegistry
@@ -958,6 +964,20 @@ public class Berlit {
             Blocks.diamond_block,
             'N',
             Items.nether_star);
+
+        if (berlitController != null) {
+            GameRegistry.addRecipe(
+                new ItemStack(berlitController),
+                "PRP",
+                "RDR",
+                "PRP",
+                'P',
+                reinforcedPlate,
+                'R',
+                Items.redstone,
+                'D',
+                Blocks.diamond_block);
+        }
     }
 
     @Mod.EventHandler

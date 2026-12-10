@@ -55,7 +55,8 @@ public final class ArmorClientState {
             || name.contains("torch")
             || name.contains("machine")
             || name.contains("tank")
-            || name.contains("pipe")) {
+            || name.contains("pipe")
+            || name.contains("controller")) {
             return false;
         }
         if (block instanceof BlockContainer) return false;

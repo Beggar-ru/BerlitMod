@@ -4,6 +4,7 @@ tile.berlit.molecular_transformer.name=Molecular Transformer
 tile.berlit.replicator.name=Replicator
 tile.berlit.test_generator.name=Test Generator (legacy)
 tile.berlit.spawner.name=Entity Spawner
+tile.berlit.me_controller.name=Berlit ME Controller
 
 container.berlit.molecular_transformer=Molecular Transformer
 container.berlit.replicator=Replicator

@@ -36,6 +36,11 @@ public class ClientProxy extends CommonProxy {
                 MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(block), cpuItemRenderer);
             }
         }
+        if (Berlit.berlitController != null) {
+            MinecraftForgeClient.registerItemRenderer(
+                Item.getItemFromBlock(Berlit.berlitController),
+                appeng.client.render.ItemRenderer.INSTANCE);
+        }
 
         Berlit.molecularTransformerRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry
