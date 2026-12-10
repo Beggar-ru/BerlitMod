@@ -10,6 +10,7 @@
     "MixinDualityInterface"
   ],
   "client": [
-    "MixinRenderBlockCraftingCPU"
+    "MixinRenderBlockCraftingCPU",
+    "MixinRenderBlocks"
   ]
 }

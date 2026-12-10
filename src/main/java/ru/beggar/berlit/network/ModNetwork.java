@@ -26,5 +26,7 @@ public final class ModNetwork {
             Side.SERVER);
         INSTANCE
             .registerMessage(PacketDigitalFilterToggle.Handler.class, PacketDigitalFilterToggle.class, 10, Side.SERVER);
+        INSTANCE.registerMessage(PacketArmorSetting.Handler.class, PacketArmorSetting.class, 11, Side.SERVER);
+        INSTANCE.registerMessage(PacketArmorSettingSync.Handler.class, PacketArmorSettingSync.class, 12, Side.CLIENT);
     }
 }

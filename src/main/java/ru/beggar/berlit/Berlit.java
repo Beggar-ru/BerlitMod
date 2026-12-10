@@ -5,10 +5,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -18,6 +20,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
+import ru.beggar.berlit.armor.ArmorAbilityHandler;
+import ru.beggar.berlit.armor.ItemInfinityArmor;
 import ru.beggar.berlit.block.BlockMatterGenerator;
 import ru.beggar.berlit.block.BlockMolecularTransformer;
 import ru.beggar.berlit.block.BlockProcessingMachine;
@@ -80,6 +84,10 @@ public class Berlit {
     public static BlockSpawnerT2 spawnerT2;
     public static ru.beggar.berlit.block.BlockDigitalSpawner digitalSpawner;
     public static ItemEntityCard entityCard;
+    public static ItemInfinityArmor infinityHelmet;
+    public static ItemInfinityArmor infinityChest;
+    public static ItemInfinityArmor infinityLegs;
+    public static ItemInfinityArmor infinityBoots;
     public static ItemAccelerator acceleratorT2;
     public static ItemAccelerator acceleratorT3;
     public static ItemComponent quantumCoreT1;
@@ -172,6 +180,15 @@ public class Berlit {
 
         entityCard = new ItemEntityCard();
         GameRegistry.registerItem(entityCard, "entity_card");
+
+        infinityHelmet = new ItemInfinityArmor("infinity_helmet", 0);
+        GameRegistry.registerItem(infinityHelmet, "infinity_helmet");
+        infinityChest = new ItemInfinityArmor("infinity_chest", 1);
+        GameRegistry.registerItem(infinityChest, "infinity_chest");
+        infinityLegs = new ItemInfinityArmor("infinity_legs", 2);
+        GameRegistry.registerItem(infinityLegs, "infinity_legs");
+        infinityBoots = new ItemInfinityArmor("infinity_boots", 3);
+        GameRegistry.registerItem(infinityBoots, "infinity_boots");
 
         acceleratorT2 = new ItemAccelerator(ItemAccelerator.TIER_2);
         GameRegistry.registerItem(acceleratorT2, "accelerator_t2");
@@ -420,6 +437,12 @@ public class Berlit {
         EntityRegistry.registerOptional();
         registerRecipes();
         registerCraftTweaker();
+
+        ArmorAbilityHandler armorHandler = new ArmorAbilityHandler();
+        MinecraftForge.EVENT_BUS.register(armorHandler);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(armorHandler);
 
         proxy.init(event);
     }
@@ -890,6 +913,51 @@ public class Berlit {
 
         GameRegistry
             .addShapelessRecipe(ItemEntityCard.create("iron_golem"), Items.paper, Items.iron_ingot, Items.emerald);
+
+        GameRegistry.addRecipe(
+            new ItemStack(infinityHelmet),
+            "PDP",
+            "PNP",
+            "P P",
+            'P',
+            reinforcedPlate,
+            'D',
+            Blocks.diamond_block,
+            'N',
+            Items.nether_star);
+        GameRegistry.addRecipe(
+            new ItemStack(infinityChest),
+            "P P",
+            "PNP",
+            "PDP",
+            'P',
+            reinforcedPlate,
+            'D',
+            Blocks.diamond_block,
+            'N',
+            Items.nether_star);
+        GameRegistry.addRecipe(
+            new ItemStack(infinityLegs),
+            "PDP",
+            "PNP",
+            "P P",
+            'P',
+            reinforcedPlate,
+            'D',
+            Blocks.diamond_block,
+            'N',
+            Items.nether_star);
+        GameRegistry.addRecipe(
+            new ItemStack(infinityBoots),
+            "P P",
+            "PNP",
+            "PDP",
+            'P',
+            reinforcedPlate,
+            'D',
+            Blocks.diamond_block,
+            'N',
+            Items.nether_star);
     }
 
     @Mod.EventHandler

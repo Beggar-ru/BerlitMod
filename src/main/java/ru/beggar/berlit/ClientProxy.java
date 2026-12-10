@@ -5,8 +5,10 @@ import net.minecraftforge.client.MinecraftForgeClient;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import ru.beggar.berlit.client.ArmorClientHandler;
 import ru.beggar.berlit.client.renderer.BlockMolecularTransformerRenderer;
 import ru.beggar.berlit.client.renderer.CpuItemRenderer;
 import ru.beggar.berlit.client.renderer.TileEntityMolecularTransformerRenderer;
@@ -17,6 +19,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+
+        ClientRegistry.registerKeyBinding(ArmorClientHandler.KEY);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ArmorClientHandler());
 
         CpuItemRenderer cpuItemRenderer = new CpuItemRenderer();
         if (Berlit.craftingStorages != null) {

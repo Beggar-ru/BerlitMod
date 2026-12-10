@@ -221,3 +221,57 @@ nei.berlit.molecular_transformer=Berlit Molecular Transformer
 nei.berlit.molecular_transformer.energy=Energy: %s EU
 
 nei.berlit.spawner.chance=Chance: %s%%
+
+item.berlit.infinity_helmet.name=Infinity Helmet
+item.berlit.infinity_chest.name=Infinity Chestplate
+item.berlit.infinity_legs.name=Infinity Leggings
+item.berlit.infinity_boots.name=Infinity Boots
+item.berlit.infinity_armor.tooltip.set=Berlit Infinity Set
+item.berlit.infinity_armor.tooltip.gui=Press B to configure the whole set and each piece
+item.berlit.infinity_helmet.tooltip=Night vision, food regeneration, gas/poison/vapour and radiation immunity
+item.berlit.infinity_chest.tooltip=Creative flight with damped inertia and configurable speed
+item.berlit.infinity_legs.tooltip=Configurable run speed and fire/lava immunity
+item.berlit.infinity_boots.tooltip=Configurable jump height and fall damage immunity
+
+key.categories.berlit=Berlit
+key.berlit.armor=Armor Settings
+
+berlit.armor.gui.title=Armor Settings
+berlit.armor.tab.helmet=Helmet
+berlit.armor.tab.chest=Chestplate
+berlit.armor.tab.legs=Leggings
+berlit.armor.tab.boots=Boots
+berlit.armor.tab.set=Full Set
+berlit.armor.value.on=ON
+berlit.armor.value.off=OFF
+berlit.armor.value.level=Level: %s
+berlit.armor.gui.not_equipped=Equip this armour piece to configure it
+berlit.armor.gui.not_equipped.short=None
+berlit.armor.gui.full_set=Full set: immunity to all damage and /kill
+
+berlit.armor.option.nightvision=Night Vision
+berlit.armor.option.nightvision.tip=Toggle permanent night vision.
+berlit.armor.option.foodregen=Food Regeneration
+berlit.armor.option.foodregen.tip=Keeps hunger and saturation full.
+berlit.armor.option.hazmat=Hazmat Protection
+berlit.armor.option.hazmat.tip=Immunity to gases, poisons and vapours, including HBM damage sources.
+berlit.armor.option.radiationguard=Radiation Protection
+berlit.armor.option.radiationguard.tip=Immunity to radiation damage and HBM radiation effects.
+berlit.armor.option.flight=Flight
+berlit.armor.option.flight.tip=Allow creative-style flight while the chestplate is worn.
+berlit.armor.option.flightspeed=Flight Speed
+berlit.armor.option.flightspeed.tip=Horizontal flight speed. 0 is the default, 6 is +600%.
+berlit.armor.option.verticalspeed=Vertical Speed
+berlit.armor.option.verticalspeed.tip=Vertical flight speed. 0 is the default, 6 is +600%.
+berlit.armor.option.runspeed=Run Speed
+berlit.armor.option.runspeed.tip=Movement speed. 0 is the default, 6 is +600%.
+berlit.armor.option.fireguard=Fire Protection
+berlit.armor.option.fireguard.tip=Immunity to fire and lava damage; extinguishes the wearer.
+berlit.armor.option.jumpboost=Jump Height
+berlit.armor.option.jumpboost.tip=Extra jump velocity. 0 is the default, 6 is the highest.
+berlit.armor.option.fallguard=Fall Protection
+berlit.armor.option.fallguard.tip=Immunity to fall damage.
+berlit.armor.option.xray=X-Ray
+berlit.armor.option.xray.tip=Hide terrain and keep ores, chests and machines visible.
+berlit.armor.option.phase=Phase Through Blocks
+berlit.armor.option.phase.tip=Walk through blocks while sneaking (requires the full set).

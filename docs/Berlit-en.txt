@@ -26,6 +26,8 @@ Spawners in three tiers — use "entities" and send mob drops to the nearest che
 
 Entity cards come in four tiers: teal (peaceful), amber (hostile), red (Nether, with an animated aura) and violet (bosses, animated).
 
+Infinity Armor — an upgraded Avaritia analogue: 20 armour per piece, unbreakable, night vision and HBM protection, flight, speed, jump, X-Ray and block phasing. The full set grants immunity to all damage and /kill. Press B to configure.
+
 AE2 CPU — have increased crafting storage from 256 KB to 512 MB; processing units with 9, 81, and 729 operations have also been added.
 
 Large ME Interfaces — have pattern slots for 18, 27, and 36 crafts respectively.
