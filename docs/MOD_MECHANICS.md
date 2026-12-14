@@ -267,6 +267,15 @@ input × cost → singularity. Шаблон кодируется в `berlit.sing
 стороны. Ограничение 10×10×10 и снятие лимита сделаны миксинами в `ControllerValidator`,
 `Grid`, `GridNode` и `GridConnection`; предметная форма рисуется штатным AE2 `ItemRenderer`.
 
+Рендер контроллера — `RenderBlockControllerBerlit`, копия AE2-логики с иконками из
+`RetextureBerlit_v2` (файлы `textures/blocks/block_controller*`). Вершины куба рисуются
+полным блоком `BlockController` (при питании — `BlockControllerPowered`), рёбра — колонной
+`BlockControllerColumn[Powered]`; UV поворачивается по оси ребра (X/Y/Z), поэтому текстуры
+соединяются вертикально или горизонтально. При подаче энергии поверх базовой текстуры
+рисуются анимированные `BlockControllerLights`/`BlockControllerColumnLights` (`.mcmeta`,
+12 кадров). При ошибке структуры (например, ребро длиннее 10 блоков) используется
+`BlockControllerConflict`/`BlockControllerColumnConflict`.
+
 ---
 
 ## 7. Предметы

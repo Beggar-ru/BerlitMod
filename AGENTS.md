@@ -153,8 +153,12 @@ tools/                   — генераторы текстур/GUI и прев
   **10×10×10** вместо 7×7×7. `MixinControllerValidator` меняет предел валидатора;
   `MixinGrid`/`MixinGridNode`/`MixinGridConnection` помечают сеть контроллера и поднимают
   бюджет до `1_000_000` каналов на узел/соединение (AE2-овские 32 сняты). Предметная форма
-  рендерится штатным `appeng.client.render.ItemRenderer`; базовые иконки берутся из
-  `appliedenergistics2:BlockController`. Для javac добавлен compile-only
+  рендерится штатным `appeng.client.render.ItemRenderer`; внешний вид — новый Berlit-комплект
+  из `RetextureBerlit_v2` (`block_controller*`): вершины куба рисуются полным блоком
+  `BlockController[Powered]`, рёбра — `BlockControllerColumn[Powered]` с поворотом UV по оси,
+  активные огни — анимированными `*Lights` (mcmeta), ошибка структуры — `*Conflict`.
+  `RenderBlockControllerBerlit` повторяет логику AE2-рендера с этими иконками; при длине
+  ребра >10 валидатор даёт conflict. Для javac добавлен compile-only
   `libs/optional-api-stubs.jar` (Mekanism/RotaryCraft/CoFH), в рантайм он не входит.
 - **Большие ME Интерфейсы** (`berlit.big_interface_18/27/36` + `big_interface_part`):
   18/27/36 слотов шаблонов. Блоки и cable-part'ы используют штатный
