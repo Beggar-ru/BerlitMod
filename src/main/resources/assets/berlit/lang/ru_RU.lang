@@ -275,3 +275,12 @@ berlit.armor.option.xray=Рентген
 berlit.armor.option.xray.tip=Скрывает рельеф, оставляя руды, сундуки и механизмы.
 berlit.armor.option.phase=Проход сквозь блоки
 berlit.armor.option.phase.tip=Проходить сквозь блоки, удерживая Shift (нужен полный сет).
+
+item.berlit.cable_regular_64.name=ME Кабель 64
+item.berlit.cable_regular_128.name=ME Кабель 128
+item.berlit.cable_regular_256.name=ME Кабель 256
+item.berlit.cable_trunk_1024.name=ME Трасса 1024
+item.berlit.cable_trunk_2048.name=ME Трасса 2048
+item.berlit.cable_trunk_4096.name=ME Трасса 4096
+tooltip.berlit.cable.capacity=Каналов: %s
+tooltip.berlit.cable.trunk=Подключается только к МЭ контроллерам и кабелям

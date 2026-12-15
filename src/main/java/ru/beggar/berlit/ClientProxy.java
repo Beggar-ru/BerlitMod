@@ -20,6 +20,8 @@ public class ClientProxy extends CommonProxy {
     public void init(FMLInitializationEvent event) {
         super.init(event);
 
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ru.beggar.berlit.ae2.cable.CableTextures());
+
         ClientRegistry.registerKeyBinding(ArmorClientHandler.KEY);
         FMLCommonHandler.instance()
             .bus()

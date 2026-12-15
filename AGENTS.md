@@ -195,6 +195,16 @@ tools/                   — генераторы текстур/GUI и прев
   частей и полного сета, тумблеры и уровни 0–6; изменения идут пакетом `PacketArmorSetting`.
   Полный сет также включает X-Ray (`MixinRenderBlocks`: скрывает рельеф, оставляет руды,
   сундуки, жидкости и tile-entity механизмы) и проход сквозь блоки на Shift.
+- **Кабели Berlit для AE2** (`berlit.cable`, метаданные 0–5, пакет `ae2/cable`):
+  обычные `ME Cable` 64/128/256 каналов подключаются ко всему; трассы `ME Trunk Cable`
+  1024/2048/4096 каналов подключаются только к контроллерам AE2/Berlit и другим кабелям
+  (`MixinGridNode.canConnect`), на них нельзя ставить шины/терминалы (`BusSupport.DENSE_CABLE`).
+  `MixinGridNode.getMaxChannels` отдаёт каждому кабелю его ёмкость (даже на сетке с
+  контроллером Berlit), `MixinGridConnection` хранит счётчики каналов в int вместо 8-битного
+  поля AE2. Занятость показывается 8 полосами двух слоёв текстур `cable_channels_*`
+  (1 полоса = 1/8 ёмкости, округление вверх, минимум 1 полоса при использовании);
+  синхронизация — через `writeToStream`/`readFromStream`. Текстуры — из `CableBerlit_retexture`,
+  иконки — `textures/items/cable_*`, части — `textures/blocks/cable_*`.
 
 ## Что делаем дальше (AE2 + Avaritia)
 
@@ -246,6 +256,7 @@ tools/                   — генераторы текстур/GUI и прев
 
 Запуск: $env:BERLIT_SELFTEST='1'; $env:JAVA_TOOL_OPTIONS='-Dfml.queryResult=confirm'; ./gradlew runServer запускает Selftest: добавляет тестовый 9×9-рецепт (81 железо → алмаз), прогоняет `pushPattern` и компрессор. Ожидаемые строки в логе:
 `
+BERLIT_SELFTEST cables: item=true capacities=true kinds=true nodeLimit=true/true/true stripes=1/8/1/8 connected=true
 BERLIT_SELFTEST upgrades: overclocker=true storage=true draconic=true chaotic=true
 BERLIT_SELFTEST spawner cores: first=true duplicate=false other=true stack=64
 BERLIT_SELFTEST replicator: builtIn=-1 matter=45 stack=64 perStack=2880 fluid=true override=7 restored=-1 ic2=-1 unscannable=-1

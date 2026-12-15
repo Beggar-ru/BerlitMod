@@ -11,7 +11,8 @@
     "MixinControllerValidator",
     "MixinGrid",
     "MixinGridNode",
-    "MixinGridConnection"
+    "MixinGridConnection",
+    "MixinAENetworkProxy"
   ],
   "client": [
     "MixinRenderBlockCraftingCPU",

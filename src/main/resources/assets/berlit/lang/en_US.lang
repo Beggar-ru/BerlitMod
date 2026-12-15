@@ -276,3 +276,12 @@ berlit.armor.option.xray=X-Ray
 berlit.armor.option.xray.tip=Hide terrain and keep ores, chests and machines visible.
 berlit.armor.option.phase=Phase Through Blocks
 berlit.armor.option.phase.tip=Walk through blocks while sneaking (requires the full set).
+
+item.berlit.cable_regular_64.name=ME Cable 64
+item.berlit.cable_regular_128.name=ME Cable 128
+item.berlit.cable_regular_256.name=ME Cable 256
+item.berlit.cable_trunk_1024.name=ME Trunk Cable 1024
+item.berlit.cable_trunk_2048.name=ME Trunk Cable 2048
+item.berlit.cable_trunk_4096.name=ME Trunk Cable 4096
+tooltip.berlit.cable.capacity=Capacity: %s channels
+tooltip.berlit.cable.trunk=Connects only to ME controllers and cables

@@ -128,6 +128,7 @@ public class Berlit {
     public static ru.beggar.berlit.block.BlockNetherStar netherStarBlock;
     public static ru.beggar.berlit.ae2.ItemInfinityCell infinityCell;
     public static net.minecraft.item.Item infinityFluidCell;
+    public static ru.beggar.berlit.ae2.cable.ItemBerlitCable cables;
     public static ItemStackUpgrade stackUpgrade;
     public static BlockMatterGenerator[] matterGenerators;
     public static ItemMatter[] matterItems;
@@ -425,6 +426,12 @@ public class Berlit {
 
         garlicCrop = new ru.beggar.berlit.block.BlockGarlicCrop();
         GameRegistry.registerBlock(garlicCrop, "berlit.garlic_crop");
+
+        if (ae2) {
+            // Registered last so the numeric item IDs of existing Berlit items do not shift.
+            cables = new ru.beggar.berlit.ae2.cable.ItemBerlitCable();
+            GameRegistry.registerItem(cables, "berlit.cable");
+        }
 
         ModNetwork.init();
 

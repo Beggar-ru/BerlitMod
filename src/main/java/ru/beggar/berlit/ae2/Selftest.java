@@ -1,6 +1,7 @@
 package ru.beggar.berlit.ae2;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 
 import net.minecraft.init.Blocks;
@@ -17,18 +18,28 @@ import net.minecraftforge.common.util.ForgeDirection;
 import appeng.api.AEApi;
 import appeng.api.config.Actionable;
 import appeng.api.implementations.ICraftingPatternItem;
+import appeng.api.networking.GridFlags;
+import appeng.api.networking.GridNotification;
 import appeng.api.networking.IGrid;
+import appeng.api.networking.IGridBlock;
+import appeng.api.networking.IGridHost;
 import appeng.api.networking.crafting.ICraftingMedium;
 import appeng.api.networking.crafting.ICraftingPatternDetails;
 import appeng.api.networking.crafting.ICraftingProviderHelper;
 import appeng.api.networking.security.BaseActionSource;
 import appeng.api.storage.data.IAEItemStack;
+import appeng.api.util.AEColor;
+import appeng.api.util.DimensionalCoord;
 import appeng.crafting.MECraftingInventory;
+import appeng.me.GridNode;
 import cpw.mods.fml.common.FMLLog;
 import fox.spiteful.avaritia.crafting.CompressorManager;
 import fox.spiteful.avaritia.crafting.ExtremeCraftingManager;
 import ic2.api.item.IC2Items;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import ru.beggar.berlit.Berlit;
+import ru.beggar.berlit.ae2.cable.PartBerlitCable;
 import ru.beggar.berlit.machine.MachineRecipe;
 import ru.beggar.berlit.machine.MachineRecipes;
 import ru.beggar.berlit.machine.MachineType;
@@ -50,6 +61,7 @@ public final class Selftest {
     private Selftest() {}
 
     public static void run(World world) {
+        testCables();
         testUpgrades();
         testReplicator();
         testReplicatorMachine(world);
@@ -76,6 +88,142 @@ public final class Selftest {
         testWholeJobPrecraft(world);
         testCompressor(world);
         FMLLog.info("BERLIT_SELFTEST optional items: infinityFluidCell=%s", Berlit.infinityFluidCell != null);
+    }
+
+    /** Berlit cable items, capacities and the eight-stripe channel ratio display. */
+    private static void testCables() {
+        if (Berlit.cables == null) {
+            FMLLog.info("BERLIT_SELFTEST cables: missing item");
+            return;
+        }
+
+        final int[] capacities = { 64, 128, 256, 1024, 2048, 4096 };
+        boolean capacitiesOk = true;
+        for (int meta = 0; meta < capacities.length; meta++) {
+            capacitiesOk &= ru.beggar.berlit.ae2.cable.ItemBerlitCable.capacityForMeta(meta) == capacities[meta];
+        }
+
+        final PartBerlitCable regular = (PartBerlitCable) Berlit.cables
+            .createPartFromItemStack(new ItemStack(Berlit.cables, 1, 0));
+        final PartBerlitCable trunk = (PartBerlitCable) Berlit.cables
+            .createPartFromItemStack(new ItemStack(Berlit.cables, 1, 5));
+        final boolean kinds = regular != null && trunk != null
+            && !regular.isTrunkCable()
+            && trunk.isTrunkCable()
+            && regular.getChannelCapacity() == 64
+            && trunk.getChannelCapacity() == 4096
+            && regular.getProxy()
+                .isWorldAccessible();
+
+        final GridNode regularNode = new GridNode(new TestGridBlock(regular));
+        final GridNode trunkNode = new GridNode(new TestGridBlock(trunk));
+        final boolean regularNodeInit = regularNode.canSupportMoreChannels();
+        regularNode.incrementChannelCount(64);
+        final boolean regularNodeFull = !regularNode.canSupportMoreChannels();
+        trunkNode.incrementChannelCount(4096);
+        final boolean trunkNodeFull = !trunkNode.canSupportMoreChannels();
+
+        final int regularOne = cableStripes(regular, 1);
+        final int regularFull = cableStripes(regular, 64);
+        final int trunkOne = cableStripes(trunk, 1);
+        final int trunkFull = cableStripes(trunk, 4096);
+
+        final ByteBuf stream = Unpooled.buffer();
+        stream.writeByte((1 << ForgeDirection.UNKNOWN.ordinal()) | (1 << ForgeDirection.NORTH.ordinal()));
+        stream.writeInt(8);
+        boolean connected = false;
+        try {
+            regular.readFromStream(stream);
+            connected = regular.isConnected(ForgeDirection.NORTH) && !regular.isConnected(ForgeDirection.SOUTH);
+        } catch (Exception ignored) {
+            // Reported below as false.
+        }
+
+        FMLLog.info(
+            "BERLIT_SELFTEST cables: item=%s capacities=%s kinds=%s nodeLimit=%s/%s/%s stripes=%s/%s/%s/%s connected=%s",
+            true,
+            capacitiesOk,
+            kinds,
+            regularNodeInit,
+            regularNodeFull,
+            trunkNodeFull,
+            regularOne,
+            regularFull,
+            trunkOne,
+            trunkFull,
+            connected);
+    }
+
+    private static int cableStripes(PartBerlitCable cable, int used) {
+        if (cable == null) return -1;
+        final ByteBuf stream = Unpooled.buffer();
+        stream.writeByte(1 << ForgeDirection.UNKNOWN.ordinal());
+        stream.writeInt(used);
+        try {
+            cable.readFromStream(stream);
+            return cable.getLitStripes();
+        } catch (Exception ignored) {
+            return -1;
+        }
+    }
+
+    /** Minimal grid block used to test the Berlit cable node capacities without a world. */
+    private static final class TestGridBlock implements IGridBlock {
+
+        private final IGridHost machine;
+
+        private TestGridBlock(IGridHost machine) {
+            this.machine = machine;
+        }
+
+        @Override
+        public double getIdlePowerUsage() {
+            return 0;
+        }
+
+        @Override
+        public EnumSet<GridFlags> getFlags() {
+            return EnumSet.noneOf(GridFlags.class);
+        }
+
+        @Override
+        public boolean isWorldAccessible() {
+            return false;
+        }
+
+        @Override
+        public DimensionalCoord getLocation() {
+            return null;
+        }
+
+        @Override
+        public AEColor getGridColor() {
+            return AEColor.Transparent;
+        }
+
+        @Override
+        public void onGridNotification(GridNotification notification) {}
+
+        @Override
+        public void setNetworkStatus(IGrid grid, int channelsInUse) {}
+
+        @Override
+        public EnumSet<ForgeDirection> getConnectableSides() {
+            return EnumSet.noneOf(ForgeDirection.class);
+        }
+
+        @Override
+        public IGridHost getMachine() {
+            return this.machine;
+        }
+
+        @Override
+        public void gridChanged() {}
+
+        @Override
+        public ItemStack getMachineRepresentation() {
+            return null;
+        }
     }
 
     /** Every digital machine must publish its whole recipe table to the AE2 crafting grid. */
