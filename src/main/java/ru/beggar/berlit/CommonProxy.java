@@ -24,4 +24,9 @@ public class CommonProxy {
 
     // register server commands in this event handler (Remove if not needed)
     public void serverStarting(FMLServerStartingEvent event) {}
+
+    /** Client-only screens for the wireless blocks. */
+    public void openWirelessConnectorGui(int x, int y, int z, int tier) {}
+
+    public void openWirelessHubGui(int x, int y, int z) {}
 }

@@ -205,6 +205,19 @@ tools/                   — генераторы текстур/GUI и прев
   (1 полоса = 1/8 ёмкости, округление вверх, минимум 1 полоса при использовании);
   синхронизация — через `writeToStream`/`readFromStream`. Текстуры — из `CableBerlit_retexture`,
   иконки — `textures/items/cable_*`, части — `textures/blocks/cable_*`.
+- **Беспроводные соединители и хаб** (`ae2/wireless`, блоки
+  `berlit.wireless_connector_64/256/512` и `berlit.wireless_hub`, предмет
+  `wireless_linker`): соединители — обычные AE2 grid-host блоки с ёмкостью 64/256/512
+  каналов (`IBerlitChannelLimit`, поддержан в `MixinGridNode`/`MixinGridConnection`).
+  Пульт (`wireless_linker`) ПКМ по первому узлу, затем по второму связывает их; порядок
+  не важен, повторная привязка сбрасывает старую. Соединители связываются 1-к-1, хаб
+  принимает неограниченное число соединителей. Связь — настоящий AE2 `GridConnection`
+  между grid-node'ами (через `AEApi.createGridConnection`, направление `UNKNOWN`),
+  поэтому две сети сливаются как от кабеля; связи пересоздаются раз в секунду
+  (`WirelessLinkManager`) при загрузке чанков. Хаб хранит список координат/имён,
+  GUI хаба листает его страницами по `GUI_PAGE_SIZE`, GUI соединителя позволяет задать
+  имя (пакеты `PacketConnector*`). GUI в стиле Berlit (`GuiTheme`), текстуры блоков —
+  заглушки `wireless_*`.
 
 ## Что делаем дальше (AE2 + Avaritia)
 
@@ -257,6 +270,7 @@ tools/                   — генераторы текстур/GUI и прев
 Запуск: $env:BERLIT_SELFTEST='1'; $env:JAVA_TOOL_OPTIONS='-Dfml.queryResult=confirm'; ./gradlew runServer запускает Selftest: добавляет тестовый 9×9-рецепт (81 железо → алмаз), прогоняет `pushPattern` и компрессор. Ожидаемые строки в логе:
 `
 BERLIT_SELFTEST cables: item=true capacities=true kinds=true nodeLimit=true/true/true stripes=1/8/1/8 connected=true
+BERLIT_SELFTEST wireless: blocks=true capacities=true nodeLimit=true nbt=true link=true/true hubLink=true/true
 BERLIT_SELFTEST upgrades: overclocker=true storage=true draconic=true chaotic=true
 BERLIT_SELFTEST spawner cores: first=true duplicate=false other=true stack=64
 BERLIT_SELFTEST replicator: builtIn=-1 matter=45 stack=64 perStack=2880 fluid=true override=7 restored=-1 ic2=-1 unscannable=-1

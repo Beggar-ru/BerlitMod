@@ -15,6 +15,7 @@ import appeng.me.GridNode;
 import appeng.tile.networking.TileController;
 import ru.beggar.berlit.ae2.IBerlitInfiniteGrid;
 import ru.beggar.berlit.ae2.cable.IBerlitCable;
+import ru.beggar.berlit.ae2.channel.IBerlitChannelLimit;
 
 /** Gives every node of a Berlit-controller grid the huge channel budget and applies Berlit cable rules. */
 @Mixin(value = GridNode.class, remap = false)
@@ -29,9 +30,10 @@ public abstract class MixinGridNode {
     @Inject(method = "getMaxChannels", at = @At("HEAD"), cancellable = true, remap = false)
     private void berlit$maxChannels(CallbackInfoReturnable<Integer> callback) {
         IGridHost machine = getMachine();
-        if (machine instanceof IBerlitCable) {
-            // Berlit cables always keep their own capacity, even on a Berlit-controller grid.
-            callback.setReturnValue(((IBerlitCable) machine).getChannelCapacity());
+        if (machine instanceof IBerlitChannelLimit) {
+            // Berlit cables and wireless nodes always keep their own capacity, even on a
+            // Berlit-controller grid.
+            callback.setReturnValue(((IBerlitChannelLimit) machine).getChannelCapacity());
             return;
         }
 

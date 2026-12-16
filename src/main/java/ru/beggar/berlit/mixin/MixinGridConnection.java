@@ -16,7 +16,7 @@ import appeng.me.GridConnection;
 import appeng.me.GridNode;
 import appeng.me.pathfinding.IPathItem;
 import ru.beggar.berlit.ae2.IBerlitInfiniteGrid;
-import ru.beggar.berlit.ae2.cable.IBerlitCable;
+import ru.beggar.berlit.ae2.channel.IBerlitChannelLimit;
 
 /**
  * Wide channel accounting for Berlit grids and Berlit cables.
@@ -104,8 +104,8 @@ public abstract class MixinGridConnection {
     private static int berlit$nodeCapacity(GridNode node) {
         if (node == null) return 0;
         final IGridHost machine = node.getMachine();
-        if (machine instanceof IBerlitCable) {
-            return ((IBerlitCable) machine).getChannelCapacity();
+        if (machine instanceof IBerlitChannelLimit) {
+            return ((IBerlitChannelLimit) machine).getChannelCapacity();
         }
         if (node.getFlags()
             .contains(GridFlags.CANNOT_CARRY)) return 0;

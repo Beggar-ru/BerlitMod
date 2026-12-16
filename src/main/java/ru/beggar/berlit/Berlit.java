@@ -129,6 +129,9 @@ public class Berlit {
     public static ru.beggar.berlit.ae2.ItemInfinityCell infinityCell;
     public static net.minecraft.item.Item infinityFluidCell;
     public static ru.beggar.berlit.ae2.cable.ItemBerlitCable cables;
+    public static ru.beggar.berlit.ae2.wireless.BlockWirelessConnector[] wirelessConnectors;
+    public static ru.beggar.berlit.ae2.wireless.BlockWirelessHub wirelessHub;
+    public static ru.beggar.berlit.ae2.wireless.ItemWirelessLinker wirelessLinker;
     public static ItemStackUpgrade stackUpgrade;
     public static BlockMatterGenerator[] matterGenerators;
     public static ItemMatter[] matterItems;
@@ -253,6 +256,11 @@ public class Berlit {
             GameRegistry.registerBlock(berlitController, "me_controller");
             GameRegistry
                 .registerTileEntity(ru.beggar.berlit.ae2.TileEntityBerlitController.class, "berlit:me_controller");
+            GameRegistry.registerTileEntity(
+                ru.beggar.berlit.ae2.wireless.TileEntityWirelessConnector.class,
+                "berlit:wireless_connector");
+            GameRegistry
+                .registerTileEntity(ru.beggar.berlit.ae2.wireless.TileEntityWirelessHub.class, "berlit:wireless_hub");
 
             patternEncoder = new ru.beggar.berlit.ae2.BlockPatternEncoder();
             GameRegistry.registerBlock(patternEncoder, "berlit.pattern_encoder");
@@ -431,6 +439,19 @@ public class Berlit {
             // Registered last so the numeric item IDs of existing Berlit items do not shift.
             cables = new ru.beggar.berlit.ae2.cable.ItemBerlitCable();
             GameRegistry.registerItem(cables, "berlit.cable");
+
+            wirelessConnectors = new ru.beggar.berlit.ae2.wireless.BlockWirelessConnector[3];
+            for (int i = 0; i < wirelessConnectors.length; i++) {
+                ru.beggar.berlit.ae2.wireless.BlockWirelessConnector connector = new ru.beggar.berlit.ae2.wireless.BlockWirelessConnector(
+                    i);
+                GameRegistry
+                    .registerBlock(connector, "berlit." + ru.beggar.berlit.ae2.wireless.BlockWirelessConnector.IDS[i]);
+                wirelessConnectors[i] = connector;
+            }
+            wirelessHub = new ru.beggar.berlit.ae2.wireless.BlockWirelessHub();
+            GameRegistry.registerBlock(wirelessHub, "berlit.wireless_hub");
+            wirelessLinker = new ru.beggar.berlit.ae2.wireless.ItemWirelessLinker();
+            GameRegistry.registerItem(wirelessLinker, "wireless_linker");
         }
 
         ModNetwork.init();

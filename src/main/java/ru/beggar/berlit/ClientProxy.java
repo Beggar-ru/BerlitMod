@@ -1,5 +1,6 @@
 package ru.beggar.berlit;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
 
@@ -8,6 +9,8 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import ru.beggar.berlit.ae2.wireless.GuiWirelessConnector;
+import ru.beggar.berlit.ae2.wireless.GuiWirelessHub;
 import ru.beggar.berlit.client.ArmorClientHandler;
 import ru.beggar.berlit.client.renderer.BlockMolecularTransformerRenderer;
 import ru.beggar.berlit.client.renderer.CpuItemRenderer;
@@ -106,5 +109,17 @@ public class ClientProxy extends CommonProxy {
                 Berlit.LOG.warn("NEI integration is not available", t);
             }
         }
+    }
+
+    @Override
+    public void openWirelessConnectorGui(int x, int y, int z, int tier) {
+        Minecraft.getMinecraft()
+            .displayGuiScreen(new GuiWirelessConnector(x, y, z, tier));
+    }
+
+    @Override
+    public void openWirelessHubGui(int x, int y, int z) {
+        Minecraft.getMinecraft()
+            .displayGuiScreen(new GuiWirelessHub(x, y, z));
     }
 }

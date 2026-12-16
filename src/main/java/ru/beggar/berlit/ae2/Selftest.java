@@ -22,7 +22,9 @@ import appeng.api.networking.GridFlags;
 import appeng.api.networking.GridNotification;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridBlock;
+import appeng.api.networking.IGridConnection;
 import appeng.api.networking.IGridHost;
+import appeng.api.networking.IGridNode;
 import appeng.api.networking.crafting.ICraftingMedium;
 import appeng.api.networking.crafting.ICraftingPatternDetails;
 import appeng.api.networking.crafting.ICraftingProviderHelper;
@@ -40,6 +42,10 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import ru.beggar.berlit.Berlit;
 import ru.beggar.berlit.ae2.cable.PartBerlitCable;
+import ru.beggar.berlit.ae2.wireless.TileEntityWirelessConnector;
+import ru.beggar.berlit.ae2.wireless.TileEntityWirelessEndpoint;
+import ru.beggar.berlit.ae2.wireless.TileEntityWirelessHub;
+import ru.beggar.berlit.ae2.wireless.WirelessLinkManager;
 import ru.beggar.berlit.machine.MachineRecipe;
 import ru.beggar.berlit.machine.MachineRecipes;
 import ru.beggar.berlit.machine.MachineType;
@@ -62,6 +68,7 @@ public final class Selftest {
 
     public static void run(World world) {
         testCables();
+        testWireless(world);
         testUpgrades();
         testReplicator();
         testReplicatorMachine(world);
@@ -165,6 +172,121 @@ public final class Selftest {
         } catch (Exception ignored) {
             return -1;
         }
+    }
+
+    /** Wireless connector tiers, hub list/NBT and real AE2 links created by the manager. */
+    private static void testWireless(World world) {
+        final boolean blocks = Berlit.wirelessConnectors != null && Berlit.wirelessConnectors.length == 3
+            && Berlit.wirelessConnectors[0] != null
+            && Berlit.wirelessConnectors[1] != null
+            && Berlit.wirelessConnectors[2] != null
+            && Berlit.wirelessHub != null
+            && Berlit.wirelessLinker != null;
+
+        final TileEntityWirelessConnector t0 = new TileEntityWirelessConnector(0);
+        final TileEntityWirelessConnector t1 = new TileEntityWirelessConnector(1);
+        final TileEntityWirelessConnector t2 = new TileEntityWirelessConnector(2);
+        final TileEntityWirelessHub plainHub = new TileEntityWirelessHub();
+        final boolean capacities = t0.getChannelCapacity() == 64 && t1.getChannelCapacity() == 256
+            && t2.getChannelCapacity() == 512
+            && plainHub.getChannelCapacity() >= TileEntityWirelessHub.CHANNEL_CAPACITY;
+
+        final GridNode connectorNode = new GridNode(new TestGridBlock(t0));
+        final boolean connectorNodeInit = connectorNode.canSupportMoreChannels();
+        connectorNode.incrementChannelCount(64);
+        final boolean connectorNodeFull = !connectorNode.canSupportMoreChannels();
+        final GridNode hubNode = new GridNode(new TestGridBlock(plainHub));
+        hubNode.incrementChannelCount(TileEntityWirelessHub.CHANNEL_CAPACITY - 1);
+        final boolean hubNodeNotFull = hubNode.canSupportMoreChannels();
+        hubNode.incrementChannelCount(1);
+        final boolean hubNodeFull = !hubNode.canSupportMoreChannels();
+        final boolean nodeLimit = connectorNodeInit && connectorNodeFull && hubNodeNotFull && hubNodeFull;
+
+        t2.setCustomName("Selftest Connector");
+        final NBTTagCompound cableTag = new NBTTagCompound();
+        t2.writeToNBT(cableTag);
+        final TileEntityWirelessConnector t2Copy = new TileEntityWirelessConnector();
+        t2Copy.readFromNBT(cableTag);
+        final boolean nbt = "Selftest Connector".equals(t2Copy.getCustomName()) && t2Copy.getChannelCapacity() == 512;
+
+        final int ax = 2300;
+        final int az = 2300;
+        final int bx = 2310;
+        final int bz = 2310;
+        final int hx = 2320;
+        final int hz = 2320;
+        final int ay = 64;
+        world.getChunkFromBlockCoords(ax, az);
+        world.getChunkFromBlockCoords(bx, bz);
+        world.getChunkFromBlockCoords(hx, hz);
+        world.setBlock(ax, ay, az, Berlit.wirelessConnectors[0]);
+        world.setBlock(bx, ay, bz, Berlit.wirelessConnectors[1]);
+        world.setBlock(hx, ay, hz, Berlit.wirelessHub);
+        final TileEntityWirelessConnector ca = world.getTileEntity(ax, ay, az) instanceof TileEntityWirelessConnector
+            ? (TileEntityWirelessConnector) world.getTileEntity(ax, ay, az)
+            : null;
+        final TileEntityWirelessConnector cb = world.getTileEntity(bx, ay, bz) instanceof TileEntityWirelessConnector
+            ? (TileEntityWirelessConnector) world.getTileEntity(bx, ay, bz)
+            : null;
+        final TileEntityWirelessHub hub = world.getTileEntity(hx, ay, hz) instanceof TileEntityWirelessHub
+            ? (TileEntityWirelessHub) world.getTileEntity(hx, ay, hz)
+            : null;
+
+        boolean linkCreated = false;
+        boolean linkRemoved = false;
+        boolean hubLinkCreated = false;
+        boolean hubLinkRemoved = false;
+        if (ca != null && cb != null && hub != null) {
+            final int dim = world.provider.dimensionId;
+            ca.getLinkNode()
+                .updateState();
+            cb.getLinkNode()
+                .updateState();
+            hub.getLinkNode()
+                .updateState();
+
+            ca.setPartner(TileEntityWirelessConnector.PARTNER_CONNECTOR, dim, bx, ay, bz);
+            cb.setPartner(TileEntityWirelessConnector.PARTNER_CONNECTOR, dim, ax, ay, az);
+            WirelessLinkManager.ensureLink(ca, cb);
+            linkCreated = hasWirelessLink(ca, cb);
+            WirelessLinkManager.unlinkConnector(ca);
+            linkRemoved = !hasWirelessLink(ca, cb) && !ca.hasPartner() && !cb.hasPartner();
+
+            ca.setPartner(TileEntityWirelessConnector.PARTNER_HUB, dim, hx, ay, hz);
+            hub.addOrUpdateConnector(dim, ax, ay, az, ca.getCustomName());
+            WirelessLinkManager.ensureLink(ca, hub);
+            hubLinkCreated = hasWirelessLink(ca, hub) && hub.getLinks()
+                .size() == 1;
+            WirelessLinkManager.unlinkConnector(ca);
+            hubLinkRemoved = !hasWirelessLink(ca, hub) && !ca.hasPartner()
+                && hub.getLinks()
+                    .isEmpty();
+        }
+
+        world.setBlockToAir(ax, ay, az);
+        world.setBlockToAir(bx, ay, bz);
+        world.setBlockToAir(hx, ay, hz);
+
+        FMLLog.info(
+            "BERLIT_SELFTEST wireless: blocks=%s capacities=%s nodeLimit=%s nbt=%s link=%s/%s hubLink=%s/%s",
+            blocks,
+            capacities,
+            nodeLimit,
+            nbt,
+            linkCreated,
+            linkRemoved,
+            hubLinkCreated,
+            hubLinkRemoved);
+    }
+
+    private static boolean hasWirelessLink(TileEntityWirelessEndpoint a, TileEntityWirelessEndpoint b) {
+        final IGridNode nodeA = a.getLinkNode();
+        final IGridNode nodeB = b.getLinkNode();
+        if (nodeA == null || nodeB == null) return false;
+        for (IGridConnection connection : nodeA.getConnections()) {
+            if (connection.getOtherSide(nodeA) == nodeB) return true;
+        }
+        return false;
     }
 
     /** Minimal grid block used to test the Berlit cable node capacities without a world. */

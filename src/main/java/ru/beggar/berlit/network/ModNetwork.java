@@ -28,5 +28,14 @@ public final class ModNetwork {
             .registerMessage(PacketDigitalFilterToggle.Handler.class, PacketDigitalFilterToggle.class, 10, Side.SERVER);
         INSTANCE.registerMessage(PacketArmorSetting.Handler.class, PacketArmorSetting.class, 11, Side.SERVER);
         INSTANCE.registerMessage(PacketArmorSettingSync.Handler.class, PacketArmorSettingSync.class, 12, Side.CLIENT);
+        INSTANCE.registerMessage(
+            PacketConnectorSyncRequest.Handler.class,
+            PacketConnectorSyncRequest.class,
+            13,
+            Side.SERVER);
+        INSTANCE.registerMessage(PacketConnectorSync.Handler.class, PacketConnectorSync.class, 14, Side.CLIENT);
+        INSTANCE.registerMessage(PacketConnectorName.Handler.class, PacketConnectorName.class, 15, Side.SERVER);
+        INSTANCE.registerMessage(PacketHubRequest.Handler.class, PacketHubRequest.class, 16, Side.SERVER);
+        INSTANCE.registerMessage(PacketHubSync.Handler.class, PacketHubSync.class, 17, Side.CLIENT);
     }
 }
