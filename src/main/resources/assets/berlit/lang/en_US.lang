@@ -320,3 +320,11 @@ berlit.wireless.chat.hub_hub=Two hubs cannot be linked directly
 berlit.wireless.chat.linked_connectors=Linked connectors %s, %s, %s and %s, %s, %s
 berlit.wireless.chat.linked_hub=Linked connector %s, %s, %s to the hub
 berlit.wireless.chat.already=These connectors are already linked
+
+tile.berlit.level_maintainer.name=ME Level Maintainer
+berlit.gui.level_maintainer.title=ME Level Maintainer
+berlit.gui.level_maintainer.hint=Click a slot holding an item to copy it
+berlit.gui.level_maintainer.loading=Loading...
+berlit.gui.level_maintainer.close=Close
+berlit.gui.level_maintainer.on=ON
+berlit.gui.level_maintainer.off=OFF

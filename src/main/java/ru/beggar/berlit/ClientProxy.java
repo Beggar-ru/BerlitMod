@@ -9,6 +9,7 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import ru.beggar.berlit.ae2.level.GuiLevelMaintainer;
 import ru.beggar.berlit.ae2.wireless.GuiWirelessConnector;
 import ru.beggar.berlit.ae2.wireless.GuiWirelessHub;
 import ru.beggar.berlit.client.ArmorClientHandler;
@@ -121,5 +122,11 @@ public class ClientProxy extends CommonProxy {
     public void openWirelessHubGui(int x, int y, int z) {
         Minecraft.getMinecraft()
             .displayGuiScreen(new GuiWirelessHub(x, y, z));
+    }
+
+    @Override
+    public void openLevelMaintainerGui(int x, int y, int z) {
+        Minecraft.getMinecraft()
+            .displayGuiScreen(new GuiLevelMaintainer(x, y, z));
     }
 }

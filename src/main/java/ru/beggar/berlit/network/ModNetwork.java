@@ -37,5 +37,14 @@ public final class ModNetwork {
         INSTANCE.registerMessage(PacketConnectorName.Handler.class, PacketConnectorName.class, 15, Side.SERVER);
         INSTANCE.registerMessage(PacketHubRequest.Handler.class, PacketHubRequest.class, 16, Side.SERVER);
         INSTANCE.registerMessage(PacketHubSync.Handler.class, PacketHubSync.class, 17, Side.CLIENT);
+        INSTANCE.registerMessage(
+            PacketLevelMaintainerRequest.Handler.class,
+            PacketLevelMaintainerRequest.class,
+            18,
+            Side.SERVER);
+        INSTANCE
+            .registerMessage(PacketLevelMaintainerSync.Handler.class, PacketLevelMaintainerSync.class, 19, Side.CLIENT);
+        INSTANCE
+            .registerMessage(PacketLevelMaintainerSet.Handler.class, PacketLevelMaintainerSet.class, 20, Side.SERVER);
     }
 }

@@ -42,6 +42,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import ru.beggar.berlit.Berlit;
 import ru.beggar.berlit.ae2.cable.PartBerlitCable;
+import ru.beggar.berlit.ae2.level.TileEntityLevelMaintainer;
 import ru.beggar.berlit.ae2.wireless.TileEntityWirelessConnector;
 import ru.beggar.berlit.ae2.wireless.TileEntityWirelessEndpoint;
 import ru.beggar.berlit.ae2.wireless.TileEntityWirelessHub;
@@ -69,6 +70,7 @@ public final class Selftest {
     public static void run(World world) {
         testCables();
         testWireless(world);
+        testLevelMaintainer(world);
         testUpgrades();
         testReplicator();
         testReplicatorMachine(world);
@@ -287,6 +289,53 @@ public final class Selftest {
             if (connection.getOtherSide(nodeA) == nodeB) return true;
         }
         return false;
+    }
+
+    /** Level maintainer registration, slot configuration and NBT persistence. */
+    private static void testLevelMaintainer(World world) {
+        final boolean block = Berlit.levelMaintainer != null;
+        final TileEntityLevelMaintainer tile = new TileEntityLevelMaintainer();
+        tile.setSlot(0, new ItemStack(Items.diamond), 128, true);
+        tile.setSlot(1, new ItemStack(Items.iron_ingot), 64, false);
+        tile.setSlot(2, new ItemStack(Items.gold_ingot), 2000000, true);
+        final boolean slots = tile.getSlotItem(0) != null && tile.getSlotItem(0)
+            .getItem() == Items.diamond
+            && tile.getTarget(0) == 128
+            && tile.isSlotEnabled(0)
+            && tile.getTarget(1) == 64
+            && !tile.isSlotEnabled(1)
+            && tile.getTarget(2) == TileEntityLevelMaintainer.MAX_TARGET
+            && tile.getRequestedJobs()
+                .isEmpty();
+
+        final NBTTagCompound tag = new NBTTagCompound();
+        tile.writeToNBT(tag);
+        final TileEntityLevelMaintainer loaded = new TileEntityLevelMaintainer();
+        loaded.readFromNBT(tag);
+        final boolean nbt = loaded.getSlotItem(0) != null && loaded.getSlotItem(0)
+            .getItem() == Items.diamond
+            && loaded.getTarget(0) == 128
+            && loaded.isSlotEnabled(0)
+            && loaded.getTarget(1) == 64
+            && !loaded.isSlotEnabled(1);
+
+        final int x = 2330;
+        final int y = 64;
+        final int z = 2330;
+        world.getChunkFromBlockCoords(x, z);
+        world.setBlock(x, y, z, Berlit.levelMaintainer);
+        final TileEntity placed = world.getTileEntity(x, y, z);
+        boolean tick = placed instanceof TileEntityLevelMaintainer;
+        if (tick) {
+            final TileEntityLevelMaintainer placedTile = (TileEntityLevelMaintainer) placed;
+            placedTile.setSlot(0, new ItemStack(Items.redstone), 10, true);
+            for (int i = 0; i < 25; i++) placedTile.updateEntity();
+            tick = placedTile.getTarget(0) == 10;
+            placedTile.cancelAllCrafting();
+        }
+        world.setBlockToAir(x, y, z);
+
+        FMLLog.info("BERLIT_SELFTEST level maintainer: block=%s slots=%s nbt=%s tick=%s", block, slots, nbt, tick);
     }
 
     /** Minimal grid block used to test the Berlit cable node capacities without a world. */

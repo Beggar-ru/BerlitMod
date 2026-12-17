@@ -29,4 +29,6 @@ public class CommonProxy {
     public void openWirelessConnectorGui(int x, int y, int z, int tier) {}
 
     public void openWirelessHubGui(int x, int y, int z) {}
+
+    public void openLevelMaintainerGui(int x, int y, int z) {}
 }

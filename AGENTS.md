@@ -216,8 +216,17 @@ tools/                   — генераторы текстур/GUI и прев
   поэтому две сети сливаются как от кабеля; связи пересоздаются раз в секунду
   (`WirelessLinkManager`) при загрузке чанков. Хаб хранит список координат/имён,
   GUI хаба листает его страницами по `GUI_PAGE_SIZE`, GUI соединителя позволяет задать
-  имя (пакеты `PacketConnector*`). GUI в стиле Berlit (`GuiTheme`), текстуры блоков —
-  заглушки `wireless_*`.
+ имя (пакеты `PacketConnector*`). GUI в стиле Berlit (`GuiTheme`), текстуры блоков —
+ заглушки `wireless_*`.
+- **МЭ поддерживатель уровня** (`berlit.level_maintainer`, пакет `ae2/level`): 10 слотов
+  с копиями предметов, у каждого своё целевое количество и тумблер включения. Раз в
+  10 тиков проверяет `IMEMonitor.getStorageList()`; если включённый предмет ниже цели,
+  через `ICraftingGrid.beginCraftingJob`/`submitJob` запускает обычный автокрафт на
+  недостающее количество (требуется CPU и крафтящий шаблон). Реализует
+  `ICraftingRequester`, результаты `injectCraftedItems` возвращаются в ME-сеть, ссылки
+  `ICraftingLink` хранятся в NBT. GUI (`GuiLevelMaintainer`) с ghost-слотами (копия из
+  предмета в руке, предмет не расходуется), полями количества и переключателями
+  Вкл/Выкл; стиль — `GuiTheme`, текстура блока — заглушка `level_maintainer`.
 
 ## Что делаем дальше (AE2 + Avaritia)
 
@@ -271,6 +280,7 @@ tools/                   — генераторы текстур/GUI и прев
 `
 BERLIT_SELFTEST cables: item=true capacities=true kinds=true nodeLimit=true/true/true stripes=1/8/1/8 connected=true
 BERLIT_SELFTEST wireless: blocks=true capacities=true nodeLimit=true nbt=true link=true/true hubLink=true/true
+BERLIT_SELFTEST level maintainer: block=true slots=true nbt=true tick=true
 BERLIT_SELFTEST upgrades: overclocker=true storage=true draconic=true chaotic=true
 BERLIT_SELFTEST spawner cores: first=true duplicate=false other=true stack=64
 BERLIT_SELFTEST replicator: builtIn=-1 matter=45 stack=64 perStack=2880 fluid=true override=7 restored=-1 ic2=-1 unscannable=-1

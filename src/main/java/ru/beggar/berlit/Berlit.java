@@ -132,6 +132,7 @@ public class Berlit {
     public static ru.beggar.berlit.ae2.wireless.BlockWirelessConnector[] wirelessConnectors;
     public static ru.beggar.berlit.ae2.wireless.BlockWirelessHub wirelessHub;
     public static ru.beggar.berlit.ae2.wireless.ItemWirelessLinker wirelessLinker;
+    public static ru.beggar.berlit.ae2.level.BlockLevelMaintainer levelMaintainer;
     public static ItemStackUpgrade stackUpgrade;
     public static BlockMatterGenerator[] matterGenerators;
     public static ItemMatter[] matterItems;
@@ -261,6 +262,9 @@ public class Berlit {
                 "berlit:wireless_connector");
             GameRegistry
                 .registerTileEntity(ru.beggar.berlit.ae2.wireless.TileEntityWirelessHub.class, "berlit:wireless_hub");
+            GameRegistry.registerTileEntity(
+                ru.beggar.berlit.ae2.level.TileEntityLevelMaintainer.class,
+                "berlit:level_maintainer");
 
             patternEncoder = new ru.beggar.berlit.ae2.BlockPatternEncoder();
             GameRegistry.registerBlock(patternEncoder, "berlit.pattern_encoder");
@@ -452,6 +456,9 @@ public class Berlit {
             GameRegistry.registerBlock(wirelessHub, "berlit.wireless_hub");
             wirelessLinker = new ru.beggar.berlit.ae2.wireless.ItemWirelessLinker();
             GameRegistry.registerItem(wirelessLinker, "wireless_linker");
+
+            levelMaintainer = new ru.beggar.berlit.ae2.level.BlockLevelMaintainer();
+            GameRegistry.registerBlock(levelMaintainer, "berlit.level_maintainer");
         }
 
         ModNetwork.init();

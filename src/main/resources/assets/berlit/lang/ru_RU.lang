@@ -319,3 +319,11 @@ berlit.wireless.chat.hub_hub=Два хаба нельзя соединить н�
 berlit.wireless.chat.linked_connectors=Соединители %s, %s, %s и %s, %s, %s связаны
 berlit.wireless.chat.linked_hub=Соединитель %s, %s, %s подключён к хабу
 berlit.wireless.chat.already=Эти соединители уже связаны
+
+tile.berlit.level_maintainer.name=МЭ поддерживатель уровня
+berlit.gui.level_maintainer.title=МЭ поддерживатель уровня
+berlit.gui.level_maintainer.hint=Клик по слоту с предметом в руке — копия
+berlit.gui.level_maintainer.loading=Загрузка...
+berlit.gui.level_maintainer.close=Закрыть
+berlit.gui.level_maintainer.on=Вкл
+berlit.gui.level_maintainer.off=Выкл
